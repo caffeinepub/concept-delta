@@ -1,0 +1,837 @@
+{
+  "kind": "build_request",
+  "title": "Build MHT-CET mock test platform with full-syllabus and chapter-wise tests",
+  "projectName": "Concept Delta MHT-CET",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement User data model in Motoko with fields: id (Principal), email (Text), name (Text), class (11 or 12), role (student/admin), subscriptionVerified (Bool), blocked (Bool), registeredAt (Time). Store in stable memory.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User records persist across canister upgrades using stable memory",
+        "Class field accepts only 11 or 12",
+        "Role field accepts only 'student' or 'admin'",
+        "Registration timestamp is automatically set"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement Question data model in Motoko with fields: id (Nat), questionText (optional Text), questionImage (optional Blob for base64), option1Text (optional Text), option1Image (optional Blob), option2Text (optional Text), option2Image (optional Blob), option3Text (optional Text), option3Image (optional Blob), option4Text (optional Text), option4Image (optional Blob), correctAnswer (1-4), explanation (Text), subject (Physics/Chemistry/Maths), class (11/12). Store in stable memory.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Both text and image fields are optional for question and all options",
+        "At least one of questionText or questionImage must be provided",
+        "At least one of optionText or optionImage must be provided for each option",
+        "correctAnswer is validated to be between 1 and 4",
+        "subject field accepts only 'Physics', 'Chemistry', or 'Maths'"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement Test data model in Motoko with fields: id (Nat), name (Text), testType ('fullSyllabus' or 'chapterWise'), subject (Text), class (Nat), section1Duration (Nat in minutes), section2Duration (optional Nat in minutes), questionIDs (Array of Nat), marksPerQuestion (Nat, used for chapterWise tests), published (Bool), scheduledFor (optional Time), createdAt (Time). For fullSyllabus tests, auto-split questions into Section 1 (Physics + Chemistry) and Section 2 (Maths). Store in stable memory.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "testType distinguishes between fullSyllabus and chapterWise tests",
+        "For fullSyllabus: section1Duration is 90 minutes, section2Duration is 90 minutes",
+        "For fullSyllabus: questions are auto-divided into Physics (50Q, 1 mark) + Chemistry (50Q, 1 mark) for Section 1, and Maths (50Q, 2 marks) for Section 2",
+        "For chapterWise: admin sets marksPerQuestion and duration, section2Duration is null",
+        "Published tests are visible to students, unpublished are not"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement Result data model in Motoko with fields: id (Nat), userId (Principal), testId (Nat), score (Nat), section1Time (Nat in seconds), section2Time (optional Nat in seconds), totalTime (Nat), answers (Array of Nat for user selections), markedForReview (Array of Bool), submittedAt (Time). Store in stable memory.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each result links to a specific user and test",
+        "Times are stored in seconds for precision",
+        "answers array matches the number of questions in the test",
+        "markedForReview array tracks which questions were flagged"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create backend API registerUser(email: Text, name: Text, class: Nat) that creates a new User record with role 'student', subscriptionVerified false, blocked false, and sets registeredAt to current time. Return the user's Principal ID.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "New users are created with default student role",
+        "Email and name are required",
+        "Class must be 11 or 12",
+        "Principal ID is returned for frontend storage"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create backend API getUser(principal: Principal) that returns the User record for the given principal, or null if not found.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Returns complete user profile",
+        "Returns null if user does not exist"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Create backend API updateUser(name: Text, class: Nat) that updates the current authenticated user's name and class. Only the user themselves can update their profile.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can only update their own profile",
+        "Name and class are updated in stable memory"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create backend API blockUser(principal: Principal) that sets the blocked field to true for the given user. Only admins can call this API.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only admin users can block other users",
+        "Blocked users cannot access student features"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create backend API verifySubscription(principal: Principal, verified: Bool) that updates the subscriptionVerified field for the given user. Admins can revoke verification. Students can self-verify by passing verified=true.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Students can set their own subscriptionVerified to true (honor system)",
+        "Admins can set any user's subscriptionVerified to true or false"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Create backend API createQuestion(questionText: ?Text, questionImage: ?Blob, option1Text: ?Text, option1Image: ?Blob, option2Text: ?Text, option2Image: ?Blob, option3Text: ?Text, option3Image: ?Blob, option4Text: ?Text, option4Image: ?Blob, correctAnswer: Nat, explanation: Text, subject: Text, class: Nat) that stores a new Question in stable memory with auto-incremented ID. Only admins can call this API.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only admin users can create questions",
+        "Images are stored as base64 Blobs",
+        "Question ID is auto-incremented",
+        "At least one text or image must be provided for question and each option"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Create backend API getQuestion(id: Nat) that returns the Question record for the given ID, or null if not found.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Returns complete question with all text and image fields",
+        "Returns null if question does not exist"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Create backend API getAllQuestions(subject: ?Text, class: ?Nat) that returns an array of Questions filtered by subject and/or class. If no filters provided, return all questions. Only admins can call this API.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Supports filtering by subject (Physics/Chemistry/Maths)",
+        "Supports filtering by class (11/12)",
+        "Returns all questions if no filters provided",
+        "Only admins can access question gallery"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Create backend API deleteQuestion(id: Nat) that removes the Question from stable memory. Only admins can call this API.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only admin users can delete questions",
+        "Question is permanently removed from stable memory"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Create backend API createTest(name: Text, testType: Text, subject: Text, class: Nat, section1Duration: Nat, section2Duration: ?Nat, questionIDs: [Nat], marksPerQuestion: Nat) that creates a new Test record. For testType 'fullSyllabus', validate that questionIDs contain exactly 50 Physics, 50 Chemistry, and 50 Maths questions, and set section1Duration=90, section2Duration=90. For testType 'chapterWise', use provided duration and marksPerQuestion. Only admins can call this API.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only admin users can create tests",
+        "fullSyllabus tests enforce 50 Physics + 50 Chemistry + 50 Maths questions",
+        "fullSyllabus tests have fixed 90+90 minute sections",
+        "chapterWise tests use admin-configured duration and marks",
+        "Test ID is auto-incremented"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Create backend API publishTest(id: Nat) that sets the published field to true for the given test. Only admins can call this API.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only admin users can publish tests",
+        "Published tests become visible to students"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Create backend API getAvailableTests(class: Nat) that returns an array of published Tests matching the student's class.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Returns only published tests",
+        "Filters tests by student's class (11 or 12)",
+        "Returns test metadata without question details"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Create backend API getTestById(id: Nat) that returns the complete Test record including all linked Question records with their text and images.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Returns test metadata and all questions",
+        "Questions include all text and image fields",
+        "Students can only access published tests"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Create backend API deleteTest(id: Nat) that removes the Test from stable memory. Only admins can call this API.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only admin users can delete tests",
+        "Test is permanently removed from stable memory"
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Create backend API submitTest(testId: Nat, answers: [Nat], section1Time: Nat, section2Time: ?Nat, markedForReview: [Bool]) that calculates the score by checking each answer against the correct answer in the Question record. For Physics and Chemistry questions, award 1 mark per correct answer. For Maths questions, award 2 marks per correct answer. No negative marking. Store the Result in stable memory.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Score is calculated automatically based on subject",
+        "Physics and Chemistry: 1 mark per correct answer",
+        "Maths: 2 marks per correct answer",
+        "No marks deducted for incorrect answers",
+        "Total time is sum of section1Time and section2Time",
+        "Result is stored with submittedAt timestamp"
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "text": "Create backend API getResult(testId: Nat, userId: Principal) that returns the Result record for the given user and test, including score, time taken, user's answers, correct answers, and explanations for each question.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Returns complete result with score and time breakdown",
+        "Includes user's selected answers",
+        "Includes correct answers for comparison",
+        "Includes explanations for each question",
+        "Users can only access their own results"
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "text": "Create backend API getLeaderboard(testId: Nat) that returns the top 10 Result records for the given test, sorted first by score (descending), then by totalTime (ascending) as a tiebreaker. Include rank, user name, score, and time for each entry.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Returns exactly top 10 results",
+        "Primary sort: score descending",
+        "Secondary sort: totalTime ascending (faster time wins tie)",
+        "Includes rank, name, score, and time",
+        "Only includes results from users who completed the test"
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "text": "Create backend API getAnalytics() that returns admin analytics including: total users, total tests created, total test attempts, completion rate (attempts / available tests), and daily active users for the last 7 days. Only admins can call this API.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only admin users can access analytics",
+        "Counts are accurate based on stable memory data",
+        "Daily active users counts unique users per day for last 7 days",
+        "Completion rate is percentage of started tests that were submitted"
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "text": "Create backend API getTestAnalytics(testId: Nat) that returns analytics for a specific test including: number of attempts, average score, time distribution (min, max, average), and per-question accuracy (percentage of users who answered correctly). Only admins can call this API.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only admin users can access test analytics",
+        "Attempts count includes both completed and incomplete results",
+        "Average score is calculated across all completed attempts",
+        "Time distribution includes min, max, and average",
+        "Per-question accuracy shows percentage correct for each question"
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "text": "Implement Suggestion data model in Motoko with fields: id (Nat), userId (Principal), text (Text), status ('Pending'/'Reviewed'/'Implemented'), submittedAt (Time). Store in stable memory.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each suggestion links to a user",
+        "Status tracks review state",
+        "Timestamp records when suggestion was submitted"
+      ]
+    },
+    {
+      "id": "REQ-25",
+      "text": "Create backend API submitSuggestion(text: Text) that creates a new Suggestion record with status 'Pending' for the authenticated user.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Any authenticated user can submit suggestions",
+        "Default status is 'Pending'",
+        "Suggestion ID is auto-incremented"
+      ]
+    },
+    {
+      "id": "REQ-26",
+      "text": "Create backend API getSuggestions() that returns all Suggestion records. Only admins can call this API.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only admin users can view all suggestions",
+        "Returns suggestions with user details and timestamps"
+      ]
+    },
+    {
+      "id": "REQ-27",
+      "text": "Create backend API updateSuggestionStatus(id: Nat, status: Text) that updates the status field for the given suggestion to 'Reviewed' or 'Implemented'. Only admins can call this API.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only admin users can update suggestion status",
+        "Status can be changed to 'Reviewed' or 'Implemented'"
+      ]
+    },
+    {
+      "id": "REQ-28",
+      "text": "Create landing page with hero section featuring the Delta logo and 'CONCEPT DELTA @coep_conceptdelta2031' tagline on navy blue (#1e3a8a) background. Include features overview, YouTube channel link, and footer. Use Inter font family.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero section uses uploaded Delta logo image",
+        "Navy blue (#1e3a8a) background matches branding",
+        "Tagline '@coep_conceptdelta2031' is prominently displayed",
+        "YouTube link opens in new tab",
+        "Landing page is mobile-responsive"
+      ]
+    },
+    {
+      "id": "REQ-29",
+      "text": "Integrate Internet Identity authentication allowing students to sign in with passkeys, Google, Apple, or Microsoft accounts. After authentication, redirect to student dashboard.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Internet Identity login button on landing page",
+        "Supports passkeys, Google, Apple, Microsoft sign-in",
+        "Authenticated users are redirected to dashboard",
+        "Principal ID is stored in frontend state"
+      ]
+    },
+    {
+      "id": "REQ-30",
+      "text": "Create student dashboard displaying available tests as cards with test name, subject, class, duration, and number of questions. Filter tests by user's class. Include 'Start Test' button for each published test.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard fetches available tests from backend",
+        "Tests are filtered by student's class",
+        "Each test card shows key metadata",
+        "Start Test button navigates to test interface",
+        "Dashboard is mobile-responsive with card grid"
+      ]
+    },
+    {
+      "id": "REQ-31",
+      "text": "Build test interface with two-section timer system. For fullSyllabus tests, display Section 1 (Physics + Chemistry) with 90-minute countdown, then auto-transition to Section 2 (Maths) with fresh 90-minute countdown. For chapterWise tests, display single timer with admin-configured duration. Display current question using 60% height for question content, and 2x2 grid layout for four options at 15% height each. Support both text and images for questions and options. Include navigation buttons (Previous, Next), Mark for Review checkbox, progress bar showing answered/marked/unanswered questions, and Submit button.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Section 1 timer counts down from 90 minutes for fullSyllabus tests",
+        "Auto-transition to Section 2 when Section 1 timer expires",
+        "Section 2 timer counts down from 90 minutes independently",
+        "Single timer for chapterWise tests",
+        "Question content uses 60% of viewport height",
+        "Options displayed in 2x2 grid at 15% height each",
+        "Supports text-only, image-only, or text+image questions and options",
+        "Previous/Next buttons navigate between questions",
+        "Mark for Review checkbox flags current question",
+        "Progress bar shows answered (green), marked (yellow), unanswered (gray)",
+        "Submit button prompts confirmation",
+        "Auto-submit when timer reaches 0:00"
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "text": "Create result page displaying score breakdown (Physics score/50, Chemistry score/50, Maths score/100, Total score/200 for fullSyllabus tests; custom for chapterWise tests). Show question-wise review with user's selected answer, correct answer, and explanation for each question. Display total time taken and section-wise time breakdown. Include 'View Leaderboard' button and 'Export PDF' button.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Score breakdown shows subject-wise marks",
+        "Total score and percentage are calculated",
+        "Question review lists all questions with user answer vs correct answer",
+        "Explanations are displayed for each question",
+        "Time taken is shown in HH:MM:SS format",
+        "Section-wise time is displayed separately",
+        "View Leaderboard button navigates to leaderboard page",
+        "Export PDF button generates downloadable PDF"
+      ]
+    },
+    {
+      "id": "REQ-33",
+      "text": "Build leaderboard page displaying top 10 users sorted by score (descending), then by time (ascending). Show rank, name, score, and time for each entry. Highlight current user's rank if in top 10.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Leaderboard fetches top 10 results from backend",
+        "Entries are sorted by score descending, then time ascending",
+        "Displays rank, user name, score, and time",
+        "Current user's entry is highlighted if in top 10",
+        "Leaderboard is mobile-responsive"
+      ]
+    },
+    {
+      "id": "REQ-34",
+      "text": "Implement PDF export functionality that generates a downloadable PDF of the result page with Delta logo, user name, test name, score breakdown, question-wise review, and clickable YouTube channel link. Use navy blue (#1e3a8a) color scheme.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "PDF includes Delta logo at top",
+        "User name and test name are displayed",
+        "Score breakdown with subject-wise marks",
+        "Question-wise review with answers and explanations",
+        "YouTube link '@coep_conceptdelta2031' is clickable",
+        "Navy blue branding is applied",
+        "PDF downloads with filename format: 'ConceptDelta_TestName_UserName.pdf'"
+      ]
+    },
+    {
+      "id": "REQ-35",
+      "text": "Add social sharing buttons on result page to share score on WhatsApp and Telegram with pre-filled message: 'I scored [score]/200 on [test name] at Concept Delta! Check it out: [YouTube link]'.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "WhatsApp share button opens WhatsApp with pre-filled message",
+        "Telegram share button opens Telegram with pre-filled message",
+        "Message includes score, test name, and YouTube link",
+        "Buttons work on desktop and mobile"
+      ]
+    },
+    {
+      "id": "REQ-36",
+      "text": "Create YouTube subscription gate popup that appears after user completes first test. Display message: 'Subscribe to our YouTube channel @coep_conceptdelta2031 to unlock full access!' with 'I've Subscribed' button and 'Subscribe Now' link. When user clicks 'I've Subscribed', call backend API to set subscriptionVerified=true for their account.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Popup appears automatically after first test submission",
+        "Popup does not appear if user already has subscriptionVerified=true",
+        "Subscribe Now link opens YouTube channel in new tab",
+        "I've Subscribed button calls backend verifySubscription API",
+        "Popup closes after verification",
+        "User can access all features after self-verification"
+      ]
+    },
+    {
+      "id": "REQ-37",
+      "text": "Build admin panel with sidebar navigation including links to: Dashboard, Question Gallery, Create Question, Create Test, Test Management, User Management, Analytics, and Suggestions. Restrict access to users with role 'admin'.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Sidebar is visible on all admin pages",
+        "Navigation links route to correct admin pages",
+        "Non-admin users cannot access admin panel",
+        "Sidebar collapses to hamburger menu on mobile"
+      ]
+    },
+    {
+      "id": "REQ-38",
+      "text": "Create admin question creation form with fields: question text (optional), question image upload (optional), option 1 text (optional), option 1 image upload (optional), option 2 text (optional), option 2 image upload (optional), option 3 text (optional), option 3 image upload (optional), option 4 text (optional), option 4 image upload (optional), correct answer dropdown (1-4), explanation text area, subject dropdown (Physics/Chemistry/Maths), class dropdown (11/12). Convert uploaded images to base64 before sending to backend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form validates that at least one of question text or image is provided",
+        "Form validates that at least one of option text or image is provided for each option",
+        "Images are converted to base64 Blob format",
+        "Correct answer dropdown includes options 1-4",
+        "Subject dropdown includes Physics, Chemistry, Maths",
+        "Class dropdown includes 11, 12",
+        "Submit button calls backend createQuestion API",
+        "Success message appears after question creation",
+        "Form resets after successful submission"
+      ]
+    },
+    {
+      "id": "REQ-39",
+      "text": "Build admin Question Gallery page displaying all questions in a table with columns: ID, question preview (text or image thumbnail), subject, class, actions (View, Edit, Delete). Include filters for subject and class. Implement search by question text. Add pagination with 20 questions per page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Table fetches questions from backend getAllQuestions API",
+        "Question preview shows first 100 characters of text or image thumbnail",
+        "Subject and class filters update table in real-time",
+        "Search filters questions by question text",
+        "Pagination shows 20 questions per page",
+        "View action opens modal with full question details",
+        "Edit action opens form pre-filled with question data",
+        "Delete action prompts confirmation then calls backend deleteQuestion API"
+      ]
+    },
+    {
+      "id": "REQ-40",
+      "text": "Create admin test creation form with fields: test name, test type dropdown (Full Syllabus Mock Test / Chapter-Wise Test), subject dropdown (for chapterWise only), class dropdown (11/12), question selection multi-select (fetched from backend), marking scheme input (for chapterWise only, marks per question), section 1 duration input (for chapterWise only), published checkbox. For fullSyllabus tests, validate that exactly 50 Physics, 50 Chemistry, and 50 Maths questions are selected. For chapterWise tests, allow admin to configure duration and marks.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Test type dropdown includes 'Full Syllabus Mock Test' and 'Chapter-Wise Test'",
+        "For fullSyllabus, question selection shows Physics, Chemistry, Maths sections",
+        "For fullSyllabus, form validates 50 questions per subject",
+        "For fullSyllabus, duration fields are disabled (fixed 90+90 minutes)",
+        "For chapterWise, subject dropdown and duration/marks fields are enabled",
+        "Question multi-select fetches from backend getAllQuestions API",
+        "Published checkbox determines if test is immediately visible to students",
+        "Submit button calls backend createTest API",
+        "Success message appears after test creation"
+      ]
+    },
+    {
+      "id": "REQ-41",
+      "text": "Build admin Test Management page displaying all tests in a table with columns: ID, test name, type, subject, class, published status, actions (Publish/Unpublish, Schedule, Delete). Include filters for test type, subject, and class. Add publish/unpublish toggle button that calls backend publishTest API. Add schedule feature to set scheduledFor timestamp. Delete action prompts confirmation then calls backend deleteTest API.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Table displays all tests with metadata",
+        "Filters update table in real-time",
+        "Publish/Unpublish toggle updates published status",
+        "Schedule button opens date/time picker to set scheduledFor",
+        "Delete action prompts confirmation",
+        "Actions call appropriate backend APIs"
+      ]
+    },
+    {
+      "id": "REQ-42",
+      "text": "Create admin User Management page displaying all users in a table with columns: name, email, class, role, subscription verified, blocked status, actions (Block/Unblock, Verify/Revoke Subscription). Include filters for role and subscription status. Block/Unblock button calls backend blockUser API. Verify/Revoke button calls backend verifySubscription API.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Table displays all users with profile data",
+        "Filters update table in real-time",
+        "Block/Unblock toggle updates blocked status",
+        "Verify/Revoke toggle updates subscriptionVerified status",
+        "Actions call appropriate backend APIs",
+        "Admins can revoke subscription verification"
+      ]
+    },
+    {
+      "id": "REQ-43",
+      "text": "Build admin Analytics dashboard displaying: total users count, total tests created count, total test attempts count, completion rate percentage, daily active users chart for last 7 days (line chart), and top 5 most attempted tests (bar chart). Fetch data from backend getAnalytics API.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard fetches analytics from backend",
+        "Counts are displayed in large, prominent cards",
+        "Completion rate is shown as percentage",
+        "Daily active users chart shows last 7 days with line graph",
+        "Top 5 tests chart uses bar graph",
+        "Charts are responsive and mobile-friendly"
+      ]
+    },
+    {
+      "id": "REQ-44",
+      "text": "Create admin Suggestions page displaying all student suggestions in a table with columns: student name, suggestion text, status (Pending/Reviewed/Implemented), submitted date, actions (Mark as Reviewed, Mark as Implemented). Status dropdown calls backend updateSuggestionStatus API.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Table fetches suggestions from backend getSuggestions API",
+        "Displays student name with each suggestion",
+        "Status dropdown includes Pending, Reviewed, Implemented",
+        "Status change calls backend updateSuggestionStatus API",
+        "Suggestions are sorted by submitted date (newest first)"
+      ]
+    },
+    {
+      "id": "REQ-45",
+      "text": "Add suggestion submission form on student dashboard with text area and submit button. Call backend submitSuggestion API on submission.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Suggestion form is visible on student dashboard",
+        "Text area allows multi-line input",
+        "Submit button calls backend submitSuggestion API",
+        "Success message appears after submission",
+        "Form resets after submission"
+      ]
+    },
+    {
+      "id": "REQ-46",
+      "text": "Make entire application mobile-responsive with: hamburger menu for navigation on mobile, stacked test cards on dashboard, full-screen test interface with single question visible at a time, touch-friendly option buttons, collapsible admin sidebar on mobile, and responsive tables with horizontal scroll on small screens.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigation collapses to hamburger menu on screens <768px",
+        "Test cards stack vertically on mobile",
+        "Test interface displays one question at a time on mobile",
+        "Option buttons have minimum 44x44px touch target",
+        "Admin sidebar collapses to hamburger on mobile",
+        "Tables scroll horizontally on small screens",
+        "All text remains readable on mobile"
+      ]
+    },
+    {
+      "id": "REQ-47",
+      "text": "Apply consistent navy blue (#1e3a8a) color scheme throughout the application for primary buttons, headers, and accents. Use Inter font family for all text. Ensure the Delta logo from the uploaded image is used in the navbar, footer, and PDF exports.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Primary color is navy blue (#1e3a8a)",
+        "Inter font is loaded and applied globally",
+        "Delta logo appears in navbar and footer",
+        "Logo is included in PDF exports",
+        "Hover effects use lighter shade of navy blue",
+        "Buttons have consistent styling across all pages"
+      ]
+    },
+    {
+      "id": "REQ-48",
+      "text": "Add a creative, modern visual theme with elegant gradients, smooth animations, card shadows, and hover effects throughout the application. Use subtle transitions for page navigation and component state changes. Ensure the design feels premium and engaging for students preparing for MHT-CET exams.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI uses gradient backgrounds for hero sections",
+        "Cards have subtle shadows and hover lift effects",
+        "Buttons have smooth scale/color transitions on hover",
+        "Page transitions are smooth (fade in/out)",
+        "Loading states use animated skeletons",
+        "Design feels modern and professional"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Motoko for backend with single-actor architecture in backend/main.mo",
+    "Store all data in stable memory for persistence across canister upgrades",
+    "Use React with TypeScript for frontend",
+    "Use Tailwind CSS for styling",
+    "Integrate Internet Identity for authentication (do not use external auth providers like Auth0, Firebase)",
+    "Do not modify files in frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui",
+    "Store images as base64 Blobs in backend, not as files in frontend/public",
+    "Use navy blue (#1e3a8a) as primary brand color",
+    "Use Inter font family for all text",
+    "Support both text-only and image-only questions/options"
+  ],
+  "nonGoals": [
+    "External database integration (PostgreSQL, MySQL, MongoDB)",
+    "Third-party authentication (Facebook, GitHub, Auth0)",
+    "Real-time features (WebSockets, Socket.io)",
+    "SMS or email notifications",
+    "Mobile app development (React Native, Flutter)",
+    "Video explanations for questions (future feature)",
+    "Paid premium tests with Stripe (future feature)",
+    "Expansion to JEE/NEET exams (future feature)"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Delta logo on transparent background for navbar use (delta-logo.dim_200x80.png)"
+    ],
+    "edits": []
+  }
+}

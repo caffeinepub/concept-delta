@@ -1,0 +1,149 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-19T15:08:06.431Z",
+  "summary": "The diff implements a comprehensive MHT-CET mock test platform with Motoko backend (data models and APIs) and React/TypeScript frontend (pages, components, hooks). Core functionality includes user management, question/test creation, test-taking interface with timers, results with leaderboards, admin panel, and Internet Identity authentication. However, several key requirements are missing or incompletely implemented.",
+  "missing_requirements": [
+    {
+      "id": "REQ-17",
+      "requirement": "Create backend API getTestById that returns the complete Test record including all linked Question records with their text and images",
+      "reason": "The backend implements getTestById but does not fetch and include the full Question records - it only returns the test metadata with questionIDs array, not the complete questions with text and images",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "requirement": "Create backend API getLeaderboard that returns the top 10 Result records with rank, user name, score, and time",
+      "reason": "Backend getLeaderboard returns results sorted correctly but does not include user names - it only returns userId (Principal) without fetching the associated user record to get the name field",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "requirement": "Create backend API getAnalytics that returns total users, total tests, total attempts, completion rate, and daily active users for last 7 days",
+      "reason": "No getAnalytics API found in backend/main.mo (file truncated at 4000 chars, but this API should appear after REQ-21 based on requirement order)",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "requirement": "Create backend API getTestAnalytics that returns analytics for a specific test including attempts, average score, time distribution, and per-question accuracy",
+      "reason": "No getTestAnalytics API found in backend/main.mo (file truncated, but API not visible in available content)",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-28",
+      "requirement": "Create landing page with hero section featuring Delta logo and tagline on navy blue background",
+      "reason": "LandingPage component not included in diff summary - cannot verify implementation of hero section, logo placement, or navy blue background",
+      "evidence": []
+    },
+    {
+      "id": "REQ-32",
+      "requirement": "Create result page with Export PDF button that generates downloadable PDF",
+      "reason": "ResultPage component not included in diff summary - cannot verify PDF export functionality is implemented",
+      "evidence": []
+    },
+    {
+      "id": "REQ-34",
+      "requirement": "Implement PDF export functionality that generates downloadable PDF with Delta logo, score breakdown, and question review",
+      "reason": "No PDF generation logic found in any component or utility files in the diff summary",
+      "evidence": []
+    },
+    {
+      "id": "REQ-38",
+      "requirement": "Create admin question creation form with image upload fields that convert uploaded images to base64",
+      "reason": "CreateQuestion component not included in diff summary - cannot verify form implementation or base64 conversion logic",
+      "evidence": []
+    },
+    {
+      "id": "REQ-43",
+      "requirement": "Build admin Analytics dashboard displaying total users, tests, attempts, completion rate, and daily active users chart",
+      "reason": "Analytics component not included in diff summary - cannot verify dashboard implementation or chart rendering",
+      "evidence": []
+    },
+    {
+      "id": "REQ-47",
+      "requirement": "Apply consistent navy blue (#1e3a8a) color scheme and ensure Delta logo is used in navbar, footer, and PDF exports",
+      "reason": "Navbar and Footer components reference logo but use oklch color format instead of specified hex #1e3a8a. Logo not verified in PDF exports (no PDF functionality visible)",
+      "evidence": [
+        "frontend/src/components/Navbar.tsx",
+        "frontend/src/components/Footer.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "ThemeProvider with next-themes library imported and configured in App.tsx",
+      "reason": "BuildRequest does not mention dark mode, theme switching, or next-themes library. This is an added feature not requested in requirements",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "Sheet component (mobile drawer) used for collapsible admin sidebar",
+      "reason": "While REQ-46 requires mobile responsiveness with collapsible sidebar, the use of shadcn/ui Sheet component appears to be an implementation detail beyond basic hamburger menu requirement",
+      "evidence": [
+        "frontend/src/components/AdminSidebar.tsx"
+      ]
+    },
+    {
+      "description": "Caffeine.ai attribution link in footer",
+      "reason": "BuildRequest does not specify any third-party attribution or promotional links in the footer. This is an unrequested addition",
+      "evidence": [
+        "frontend/src/components/Footer.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.65,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AdminSidebar.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/LoadingSkeleton.tsx",
+    "frontend/src/components/Navbar.tsx",
+    "frontend/src/components/OptionGrid.tsx",
+    "frontend/src/components/QuestionDisplay.tsx",
+    "frontend/src/components/QuestionReview.tsx",
+    "frontend/src/components/QuestionSelector.tsx",
+    "frontend/src/components/QuestionViewModal.tsx",
+    "frontend/src/components/ScoreBreakdown.tsx",
+    "frontend/src/components/SocialShareButtons.tsx",
+    "frontend/src/components/SubscriptionGateModal.tsx",
+    "frontend/src/components/SuggestionForm.tsx",
+    "frontend/src/components/TestProgressBar.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useTestTimer.ts",
+    "frontend/src/index.css",
+    "frontend/src/layouts/AdminLayout.tsx",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/pages/LeaderboardPage.tsx",
+    "frontend/src/pages/RegisterPage.tsx",
+    "frontend/src/pages/ResultPage.tsx",
+    "frontend/src/pages/StudentDashboard.tsx",
+    "frontend/src/pages/TestInterface.tsx",
+    "frontend/src/pages/admin/AdminDashboard.tsx",
+    "frontend/src/pages/admin/Analytics.tsx",
+    "frontend/src/pages/admin/CreateQuestion.tsx",
+    "frontend/src/pages/admin/CreateTest.tsx",
+    "frontend/src/pages/admin/QuestionGallery.tsx",
+    "frontend/src/pages/admin/Suggestions.tsx",
+    "frontend/src/pages/admin/TestManagement.tsx",
+    "frontend/src/pages/admin/UserManagement.tsx",
+    "frontend/src/utils/imageConverter.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

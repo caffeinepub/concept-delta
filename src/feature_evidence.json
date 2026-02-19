@@ -1,0 +1,412 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-landing-page-with-hero-section-featuring-the-delta-logo-and-concept-delta-coep-conceptdelta2031-tagline-on-navy-blue-1e3a8a-background-include-features-overview-youtube-channel-link-and-footer-use-inter-font-family",
+      "featureTitle": "Create landing page with hero section featuring the Delta logo and 'CONCEPT DELTA @coep_conceptdelta2031' tagline on navy blue (#1e3a8a) background. Include features overview, YouTube channel link, and footer. Use Inter font family.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/LandingPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-28"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-integrate-internet-identity-authentication-allowing-students-to-sign-in-with-passkeys-google-apple-or-microsoft-accounts-after-authentication-redirect-to-student-dashboard",
+      "featureTitle": "Integrate Internet Identity authentication allowing students to sign in with passkeys, Google, Apple, or Microsoft accounts. After authentication, redirect to student dashboard.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/LandingPage.tsx",
+        "frontend/src/pages/RegisterPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-29"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-student-dashboard-displaying-available-tests-as-cards-with-test-name-subject-class-duration-and-number-of-questions-filter-tests-by-user-s-class-include-start-test-button-for-each-published-test",
+      "featureTitle": "Create student dashboard displaying available tests as cards with test name, subject, class, duration, and number of questions. Filter tests by user's class. Include 'Start Test' button for each published test.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/StudentDashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-30"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-test-interface-with-two-section-timer-system-for-fullsyllabus-tests-display-section-1-physics-chemistry-with-90-minute-countdown-then-auto-transition-to-section-2-maths-with-fresh-90-minute-countdown-for-chapterwise-tests-display-single-timer-with-admin-configured-duration-display-current-question-using-60-height-for-question-content-and-2x2-grid-layout-for-four-options-at-15-height-each-support-both-text-and-images-for-questions-and-options-include-navigation-buttons-previous-next-mark-for-review-checkbox-progress-bar-showing-answered-marked-unanswered-questions-and-submit-button",
+      "featureTitle": "Build test interface with two-section timer system. For fullSyllabus tests, display Section 1 (Physics + Chemistry) with 90-minute countdown, then auto-transition to Section 2 (Maths) with fresh 90-minute countdown. For chapterWise tests, display single timer with admin-configured duration. Display current question using 60% height for question content, and 2x2 grid layout for four options at 15% height each. Support both text and images for questions and options. Include navigation buttons (Previous, Next), Mark for Review checkbox, progress bar showing answered/marked/unanswered questions, and Submit button.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/OptionGrid.tsx",
+        "frontend/src/components/QuestionDisplay.tsx",
+        "frontend/src/components/TestProgressBar.tsx",
+        "frontend/src/hooks/useTestTimer.ts",
+        "frontend/src/pages/TestInterface.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-31"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-result-page-displaying-score-breakdown-physics-score-50-chemistry-score-50-maths-score-100-total-score-200-for-fullsyllabus-tests-custom-for-chapterwise-tests-show-question-wise-review-with-user-s-selected-answer-correct-answer-and-explanation-for-each-question-display-total-time-taken-and-section-wise-time-breakdown-include-view-leaderboard-button-and-export-pdf-button",
+      "featureTitle": "Create result page displaying score breakdown (Physics score/50, Chemistry score/50, Maths score/100, Total score/200 for fullSyllabus tests; custom for chapterWise tests). Show question-wise review with user's selected answer, correct answer, and explanation for each question. Display total time taken and section-wise time breakdown. Include 'View Leaderboard' button and 'Export PDF' button.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/QuestionReview.tsx",
+        "frontend/src/components/ScoreBreakdown.tsx",
+        "frontend/src/pages/ResultPage.tsx",
+        "frontend/src/pages/TestInterface.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-32"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-leaderboard-page-displaying-top-10-users-sorted-by-score-descending-then-by-time-ascending-show-rank-name-score-and-time-for-each-entry-highlight-current-user-s-rank-if-in-top-10",
+      "featureTitle": "Build leaderboard page displaying top 10 users sorted by score (descending), then by time (ascending). Show rank, name, score, and time for each entry. Highlight current user's rank if in top 10.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/LeaderboardPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-33"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-pdf-export-functionality-that-generates-a-downloadable-pdf-of-the-result-page-with-delta-logo-user-name-test-name-score-breakdown-question-wise-review-and-clickable-youtube-channel-link-use-navy-blue-1e3a8a-color-scheme",
+      "featureTitle": "Implement PDF export functionality that generates a downloadable PDF of the result page with Delta logo, user name, test name, score breakdown, question-wise review, and clickable YouTube channel link. Use navy blue (#1e3a8a) color scheme.",
+      "files": [
+        "frontend/src/pages/ResultPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-34"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-social-sharing-buttons-on-result-page-to-share-score-on-whatsapp-and-telegram-with-pre-filled-message-i-scored-score-200-on-test-name-at-concept-delta-check-it-out-youtube-link",
+      "featureTitle": "Add social sharing buttons on result page to share score on WhatsApp and Telegram with pre-filled message: 'I scored [score]/200 on [test name] at Concept Delta! Check it out: [YouTube link]'.",
+      "files": [
+        "frontend/src/components/SocialShareButtons.tsx",
+        "frontend/src/pages/ResultPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-35"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-youtube-subscription-gate-popup-that-appears-after-user-completes-first-test-display-message-subscribe-to-our-youtube-channel-coep-conceptdelta2031-to-unlock-full-access-with-i-ve-subscribed-button-and-subscribe-now-link-when-user-clicks-i-ve-subscribed-call-backend-api-to-set-subscriptionverified-true-for-their-account",
+      "featureTitle": "Create YouTube subscription gate popup that appears after user completes first test. Display message: 'Subscribe to our YouTube channel @coep_conceptdelta2031 to unlock full access!' with 'I've Subscribed' button and 'Subscribe Now' link. When user clicks 'I've Subscribed', call backend API to set subscriptionVerified=true for their account.",
+      "files": [
+        "frontend/src/components/SubscriptionGateModal.tsx",
+        "frontend/src/pages/ResultPage.tsx",
+        "frontend/src/pages/StudentDashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-36"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-admin-panel-with-sidebar-navigation-including-links-to-dashboard-question-gallery-create-question-create-test-test-management-user-management-analytics-and-suggestions-restrict-access-to-users-with-role-admin",
+      "featureTitle": "Build admin panel with sidebar navigation including links to: Dashboard, Question Gallery, Create Question, Create Test, Test Management, User Management, Analytics, and Suggestions. Restrict access to users with role 'admin'.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AdminSidebar.tsx",
+        "frontend/src/layouts/AdminLayout.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-37"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-admin-question-creation-form-with-fields-question-text-optional-question-image-upload-optional-option-1-text-optional-option-1-image-upload-optional-option-2-text-optional-option-2-image-upload-optional-option-3-text-optional-option-3-image-upload-optional-option-4-text-optional-option-4-image-upload-optional-correct-answer-dropdown-1-4-explanation-text-area-subject-dropdown-physics-chemistry-maths-class-dropdown-11-12-convert-uploaded-images-to-base64-before-sending-to-backend",
+      "featureTitle": "Create admin question creation form with fields: question text (optional), question image upload (optional), option 1 text (optional), option 1 image upload (optional), option 2 text (optional), option 2 image upload (optional), option 3 text (optional), option 3 image upload (optional), option 4 text (optional), option 4 image upload (optional), correct answer dropdown (1-4), explanation text area, subject dropdown (Physics/Chemistry/Maths), class dropdown (11/12). Convert uploaded images to base64 before sending to backend.",
+      "files": [
+        "frontend/src/pages/admin/CreateQuestion.tsx",
+        "frontend/src/utils/imageConverter.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-38"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-admin-question-gallery-page-displaying-all-questions-in-a-table-with-columns-id-question-preview-text-or-image-thumbnail-subject-class-actions-view-edit-delete-include-filters-for-subject-and-class-implement-search-by-question-text-add-pagination-with-20-questions-per-page",
+      "featureTitle": "Build admin Question Gallery page displaying all questions in a table with columns: ID, question preview (text or image thumbnail), subject, class, actions (View, Edit, Delete). Include filters for subject and class. Implement search by question text. Add pagination with 20 questions per page.",
+      "files": [
+        "frontend/src/components/QuestionViewModal.tsx",
+        "frontend/src/pages/admin/QuestionGallery.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-39"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-admin-test-creation-form-with-fields-test-name-test-type-dropdown-full-syllabus-mock-test-chapter-wise-test-subject-dropdown-for-chapterwise-only-class-dropdown-11-12-question-selection-multi-select-fetched-from-backend-marking-scheme-input-for-chapterwise-only-marks-per-question-section-1-duration-input-for-chapterwise-only-published-checkbox-for-fullsyllabus-tests-validate-that-exactly-50-physics-50-chemistry-and-50-maths-questions-are-selected-for-chapterwise-tests-allow-admin-to-configure-duration-and-marks",
+      "featureTitle": "Create admin test creation form with fields: test name, test type dropdown (Full Syllabus Mock Test / Chapter-Wise Test), subject dropdown (for chapterWise only), class dropdown (11/12), question selection multi-select (fetched from backend), marking scheme input (for chapterWise only, marks per question), section 1 duration input (for chapterWise only), published checkbox. For fullSyllabus tests, validate that exactly 50 Physics, 50 Chemistry, and 50 Maths questions are selected. For chapterWise tests, allow admin to configure duration and marks.",
+      "files": [
+        "frontend/src/components/QuestionSelector.tsx",
+        "frontend/src/pages/admin/CreateTest.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-40"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-admin-test-management-page-displaying-all-tests-in-a-table-with-columns-id-test-name-type-subject-class-published-status-actions-publish-unpublish-schedule-delete-include-filters-for-test-type-subject-and-class-add-publish-unpublish-toggle-button-that-calls-backend-publishtest-api-add-schedule-feature-to-set-scheduledfor-timestamp-delete-action-prompts-confirmation-then-calls-backend-deletetest-api",
+      "featureTitle": "Build admin Test Management page displaying all tests in a table with columns: ID, test name, type, subject, class, published status, actions (Publish/Unpublish, Schedule, Delete). Include filters for test type, subject, and class. Add publish/unpublish toggle button that calls backend publishTest API. Add schedule feature to set scheduledFor timestamp. Delete action prompts confirmation then calls backend deleteTest API.",
+      "files": [
+        "frontend/src/pages/admin/TestManagement.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-41"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-admin-user-management-page-displaying-all-users-in-a-table-with-columns-name-email-class-role-subscription-verified-blocked-status-actions-block-unblock-verify-revoke-subscription-include-filters-for-role-and-subscription-status-block-unblock-button-calls-backend-blockuser-api-verify-revoke-button-calls-backend-verifysubscription-api",
+      "featureTitle": "Create admin User Management page displaying all users in a table with columns: name, email, class, role, subscription verified, blocked status, actions (Block/Unblock, Verify/Revoke Subscription). Include filters for role and subscription status. Block/Unblock button calls backend blockUser API. Verify/Revoke button calls backend verifySubscription API.",
+      "files": [
+        "frontend/src/pages/admin/UserManagement.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-42"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-admin-analytics-dashboard-displaying-total-users-count-total-tests-created-count-total-test-attempts-count-completion-rate-percentage-daily-active-users-chart-for-last-7-days-line-chart-and-top-5-most-attempted-tests-bar-chart-fetch-data-from-backend-getanalytics-api",
+      "featureTitle": "Build admin Analytics dashboard displaying: total users count, total tests created count, total test attempts count, completion rate percentage, daily active users chart for last 7 days (line chart), and top 5 most attempted tests (bar chart). Fetch data from backend getAnalytics API.",
+      "files": [
+        "frontend/src/pages/admin/Analytics.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-43"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-admin-suggestions-page-displaying-all-student-suggestions-in-a-table-with-columns-student-name-suggestion-text-status-pending-reviewed-implemented-submitted-date-actions-mark-as-reviewed-mark-as-implemented-status-dropdown-calls-backend-updatesuggestionstatus-api",
+      "featureTitle": "Create admin Suggestions page displaying all student suggestions in a table with columns: student name, suggestion text, status (Pending/Reviewed/Implemented), submitted date, actions (Mark as Reviewed, Mark as Implemented). Status dropdown calls backend updateSuggestionStatus API.",
+      "files": [
+        "frontend/src/pages/admin/Suggestions.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-44"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-suggestion-submission-form-on-student-dashboard-with-text-area-and-submit-button-call-backend-submitsuggestion-api-on-submission",
+      "featureTitle": "Add suggestion submission form on student dashboard with text area and submit button. Call backend submitSuggestion API on submission.",
+      "files": [
+        "frontend/src/components/SuggestionForm.tsx",
+        "frontend/src/pages/StudentDashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-45"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-make-entire-application-mobile-responsive-with-hamburger-menu-for-navigation-on-mobile-stacked-test-cards-on-dashboard-full-screen-test-interface-with-single-question-visible-at-a-time-touch-friendly-option-buttons-collapsible-admin-sidebar-on-mobile-and-responsive-tables-with-horizontal-scroll-on-small-screens",
+      "featureTitle": "Make entire application mobile-responsive with: hamburger menu for navigation on mobile, stacked test cards on dashboard, full-screen test interface with single question visible at a time, touch-friendly option buttons, collapsible admin sidebar on mobile, and responsive tables with horizontal scroll on small screens.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Navbar.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-46"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-consistent-navy-blue-1e3a8a-color-scheme-throughout-the-application-for-primary-buttons-headers-and-accents-use-inter-font-family-for-all-text-ensure-the-delta-logo-from-the-uploaded-image-is-used-in-the-navbar-footer-and-pdf-exports",
+      "featureTitle": "Apply consistent navy blue (#1e3a8a) color scheme throughout the application for primary buttons, headers, and accents. Use Inter font family for all text. Ensure the Delta logo from the uploaded image is used in the navbar, footer, and PDF exports.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Footer.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-47"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-creative-modern-visual-theme-with-elegant-gradients-smooth-animations-card-shadows-and-hover-effects-throughout-the-application-use-subtle-transitions-for-page-navigation-and-component-state-changes-ensure-the-design-feels-premium-and-engaging-for-students-preparing-for-mht-cet-exams",
+      "featureTitle": "Add a creative, modern visual theme with elegant gradients, smooth animations, card shadows, and hover effects throughout the application. Use subtle transitions for page navigation and component state changes. Ensure the design feels premium and engaging for students preparing for MHT-CET exams.",
+      "files": [
+        "frontend/src/components/LoadingSkeleton.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-48"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,627 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-19T15:08:06.437Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 48,
+    "implemented": 21,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Implement User data model in Motoko with fields: id (Principal), email (Text), name (Text), class (11 or 12), role (student/admin), subscriptionVerified (Bool), blocked (Bool), registeredAt (Time). Store in stable memory.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Create backend API createQuestion(questionText: ?Text, questionImage: ?Blob, option1Text: ?Text, option1Image: ?Blob, option2Text: ?Text, option2Image: ?Blob, option3Text: ?Text, option3Image: ?Blob, option4Text: ?Text, option4Image: ?Blob, correctAnswer: Nat, explanation: Text, subject: Text, class: Nat) that stores a new Question in stable memory with auto-incremented ID. Only admins can call this API.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Create backend API getQuestion(id: Nat) that returns the Question record for the given ID, or null if not found.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Create backend API getAllQuestions(subject: ?Text, class: ?Nat) that returns an array of Questions filtered by subject and/or class. If no filters provided, return all questions. Only admins can call this API.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Create backend API deleteQuestion(id: Nat) that removes the Question from stable memory. Only admins can call this API.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Create backend API createTest(name: Text, testType: Text, subject: Text, class: Nat, section1Duration: Nat, section2Duration: ?Nat, questionIDs: [Nat], marksPerQuestion: Nat) that creates a new Test record. For testType 'fullSyllabus', validate that questionIDs contain exactly 50 Physics, 50 Chemistry, and 50 Maths questions, and set section1Duration=90, section2Duration=90. For testType 'chapterWise', use provided duration and marksPerQuestion. Only admins can call this API.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Create backend API publishTest(id: Nat) that sets the published field to true for the given test. Only admins can call this API.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Create backend API getAvailableTests(class: Nat) that returns an array of published Tests matching the student's class.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Create backend API getTestById(id: Nat) that returns the complete Test record including all linked Question records with their text and images.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-18",
+        "summary": "Create backend API deleteTest(id: Nat) that removes the Test from stable memory. Only admins can call this API.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-19",
+        "summary": "Create backend API submitTest(testId: Nat, answers: [Nat], section1Time: Nat, section2Time: ?Nat, markedForReview: [Bool]) that calculates the score by checking each answer against the correct answer in the Question record. For Physics and Chemistry questions, award 1 mark per correct answer. For Maths questions, award 2 marks per correct answer. No negative marking. Store the Result in stable memory.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement Question data model in Motoko with fields: id (Nat), questionText (optional Text), questionImage (optional Blob for base64), option1Text (optional Text), option1Image (optional Blob), option2Text (optional Text), option2Image (optional Blob), option3Text (optional Text), option3Image (optional Blob), option4Text (optional Text), option4Image (optional Blob), correctAnswer (1-4), explanation (Text), subject (Physics/Chemistry/Maths), class (11/12). Store in stable memory.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-20",
+        "summary": "Create backend API getResult(testId: Nat, userId: Principal) that returns the Result record for the given user and test, including score, time taken, user's answers, correct answers, and explanations for each question.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-21",
+        "summary": "Create backend API getLeaderboard(testId: Nat) that returns the top 10 Result records for the given test, sorted first by score (descending), then by totalTime (ascending) as a tiebreaker. Include rank, user name, score, and time for each entry.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-22",
+        "summary": "Create backend API getAnalytics() that returns admin analytics including: total users, total tests created, total test attempts, completion rate (attempts / available tests), and daily active users for the last 7 days. Only admins can call this API.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-23",
+        "summary": "Create backend API getTestAnalytics(testId: Nat) that returns analytics for a specific test including: number of attempts, average score, time distribution (min, max, average), and per-question accuracy (percentage of users who answered correctly). Only admins can call this API.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-24",
+        "summary": "Implement Suggestion data model in Motoko with fields: id (Nat), userId (Principal), text (Text), status ('Pending'/'Reviewed'/'Implemented'), submittedAt (Time). Store in stable memory.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-25",
+        "summary": "Create backend API submitSuggestion(text: Text) that creates a new Suggestion record with status 'Pending' for the authenticated user.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-26",
+        "summary": "Create backend API getSuggestions() that returns all Suggestion records. Only admins can call this API.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-27",
+        "summary": "Create backend API updateSuggestionStatus(id: Nat, status: Text) that updates the status field for the given suggestion to 'Reviewed' or 'Implemented'. Only admins can call this API.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-28",
+        "summary": "Create landing page with hero section featuring the Delta logo and 'CONCEPT DELTA @coep_conceptdelta2031' tagline on navy blue (#1e3a8a) background. Include features overview, YouTube channel link, and footer. Use Inter font family.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-29",
+        "summary": "Integrate Internet Identity authentication allowing students to sign in with passkeys, Google, Apple, or Microsoft accounts. After authentication, redirect to student dashboard.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/pages/RegisterPage.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/pages/RegisterPage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Implement Test data model in Motoko with fields: id (Nat), name (Text), testType ('fullSyllabus' or 'chapterWise'), subject (Text), class (Nat), section1Duration (Nat in minutes), section2Duration (optional Nat in minutes), questionIDs (Array of Nat), marksPerQuestion (Nat, used for chapterWise tests), published (Bool), scheduledFor (optional Time), createdAt (Time). For fullSyllabus tests, auto-split questions into Section 1 (Physics + Chemistry) and Section 2 (Maths). Store in stable memory.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-30",
+        "summary": "Create student dashboard displaying available tests as cards with test name, subject, class, duration, and number of questions. Filter tests by user's class. Include 'Start Test' button for each published test.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/StudentDashboard.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/StudentDashboard.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-31",
+        "summary": "Build test interface with two-section timer system. For fullSyllabus tests, display Section 1 (Physics + Chemistry) with 90-minute countdown, then auto-transition to Section 2 (Maths) with fresh 90-minute countdown. For chapterWise tests, display single timer with admin-configured duration. Display current question using 60% height for question content, and 2x2 grid layout for four options at 15% height each. Support both text and images for questions and options. Include navigation buttons (Previous, Next), Mark for Review checkbox, progress bar showing answered/marked/unanswered questions, and Submit button.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/TestInterface.tsx",
+          "frontend/src/hooks/useTestTimer.ts",
+          "frontend/src/components/QuestionDisplay.tsx",
+          "frontend/src/components/OptionGrid.tsx",
+          "frontend/src/components/TestProgressBar.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/TestInterface.tsx",
+          "frontend/src/hooks/useTestTimer.ts",
+          "frontend/src/components/QuestionDisplay.tsx",
+          "frontend/src/components/OptionGrid.tsx",
+          "frontend/src/components/TestProgressBar.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-32",
+        "summary": "Create result page displaying score breakdown (Physics score/50, Chemistry score/50, Maths score/100, Total score/200 for fullSyllabus tests; custom for chapterWise tests). Show question-wise review with user's selected answer, correct answer, and explanation for each question. Display total time taken and section-wise time breakdown. Include 'View Leaderboard' button and 'Export PDF' button.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ResultPage.tsx",
+          "frontend/src/components/ScoreBreakdown.tsx",
+          "frontend/src/components/QuestionReview.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/pages/TestInterface.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ResultPage.tsx",
+          "frontend/src/components/ScoreBreakdown.tsx",
+          "frontend/src/components/QuestionReview.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/pages/TestInterface.tsx"
+        ]
+      },
+      {
+        "id": "REQ-33",
+        "summary": "Build leaderboard page displaying top 10 users sorted by score (descending), then by time (ascending). Show rank, name, score, and time for each entry. Highlight current user's rank if in top 10.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LeaderboardPage.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LeaderboardPage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-34",
+        "summary": "Implement PDF export functionality that generates a downloadable PDF of the result page with Delta logo, user name, test name, score breakdown, question-wise review, and clickable YouTube channel link. Use navy blue (#1e3a8a) color scheme.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/utils/pdfExport.ts",
+          "frontend/src/pages/ResultPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ResultPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-35",
+        "summary": "Add social sharing buttons on result page to share score on WhatsApp and Telegram with pre-filled message: 'I scored [score]/200 on [test name] at Concept Delta! Check it out: [YouTube link]'.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/SocialShareButtons.tsx",
+          "frontend/src/pages/ResultPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/SocialShareButtons.tsx",
+          "frontend/src/pages/ResultPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-36",
+        "summary": "Create YouTube subscription gate popup that appears after user completes first test. Display message: 'Subscribe to our YouTube channel @coep_conceptdelta2031 to unlock full access!' with 'I've Subscribed' button and 'Subscribe Now' link. When user clicks 'I've Subscribed', call backend API to set subscriptionVerified=true for their account.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/SubscriptionGateModal.tsx",
+          "frontend/src/pages/ResultPage.tsx",
+          "frontend/src/pages/StudentDashboard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/SubscriptionGateModal.tsx",
+          "frontend/src/pages/ResultPage.tsx",
+          "frontend/src/pages/StudentDashboard.tsx"
+        ]
+      },
+      {
+        "id": "REQ-37",
+        "summary": "Build admin panel with sidebar navigation including links to: Dashboard, Question Gallery, Create Question, Create Test, Test Management, User Management, Analytics, and Suggestions. Restrict access to users with role 'admin'.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/AdminSidebar.tsx",
+          "frontend/src/layouts/AdminLayout.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/AdminSidebar.tsx",
+          "frontend/src/layouts/AdminLayout.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-38",
+        "summary": "Create admin question creation form with fields: question text (optional), question image upload (optional), option 1 text (optional), option 1 image upload (optional), option 2 text (optional), option 2 image upload (optional), option 3 text (optional), option 3 image upload (optional), option 4 text (optional), option 4 image upload (optional), correct answer dropdown (1-4), explanation text area, subject dropdown (Physics/Chemistry/Maths), class dropdown (11/12). Convert uploaded images to base64 before sending to backend.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/admin/CreateQuestion.tsx",
+          "frontend/src/utils/imageConverter.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/admin/CreateQuestion.tsx",
+          "frontend/src/utils/imageConverter.ts"
+        ]
+      },
+      {
+        "id": "REQ-39",
+        "summary": "Build admin Question Gallery page displaying all questions in a table with columns: ID, question preview (text or image thumbnail), subject, class, actions (View, Edit, Delete). Include filters for subject and class. Implement search by question text. Add pagination with 20 questions per page.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/admin/QuestionGallery.tsx",
+          "frontend/src/components/QuestionViewModal.tsx",
+          "frontend/src/pages/admin/EditQuestion.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/admin/QuestionGallery.tsx",
+          "frontend/src/components/QuestionViewModal.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Implement Result data model in Motoko with fields: id (Nat), userId (Principal), testId (Nat), score (Nat), section1Time (Nat in seconds), section2Time (optional Nat in seconds), totalTime (Nat), answers (Array of Nat for user selections), markedForReview (Array of Bool), submittedAt (Time). Store in stable memory.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-40",
+        "summary": "Create admin test creation form with fields: test name, test type dropdown (Full Syllabus Mock Test / Chapter-Wise Test), subject dropdown (for chapterWise only), class dropdown (11/12), question selection multi-select (fetched from backend), marking scheme input (for chapterWise only, marks per question), section 1 duration input (for chapterWise only), published checkbox. For fullSyllabus tests, validate that exactly 50 Physics, 50 Chemistry, and 50 Maths questions are selected. For chapterWise tests, allow admin to configure duration and marks.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/admin/CreateTest.tsx",
+          "frontend/src/components/QuestionSelector.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/admin/CreateTest.tsx",
+          "frontend/src/components/QuestionSelector.tsx"
+        ]
+      },
+      {
+        "id": "REQ-41",
+        "summary": "Build admin Test Management page displaying all tests in a table with columns: ID, test name, type, subject, class, published status, actions (Publish/Unpublish, Schedule, Delete). Include filters for test type, subject, and class. Add publish/unpublish toggle button that calls backend publishTest API. Add schedule feature to set scheduledFor timestamp. Delete action prompts confirmation then calls backend deleteTest API.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/admin/TestManagement.tsx",
+          "frontend/src/components/ScheduleTestModal.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/admin/TestManagement.tsx"
+        ]
+      },
+      {
+        "id": "REQ-42",
+        "summary": "Create admin User Management page displaying all users in a table with columns: name, email, class, role, subscription verified, blocked status, actions (Block/Unblock, Verify/Revoke Subscription). Include filters for role and subscription status. Block/Unblock button calls backend blockUser API. Verify/Revoke button calls backend verifySubscription API.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/admin/UserManagement.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/admin/UserManagement.tsx"
+        ]
+      },
+      {
+        "id": "REQ-43",
+        "summary": "Build admin Analytics dashboard displaying: total users count, total tests created count, total test attempts count, completion rate percentage, daily active users chart for last 7 days (line chart), and top 5 most attempted tests (bar chart). Fetch data from backend getAnalytics API.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/admin/Analytics.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/admin/Analytics.tsx"
+        ]
+      },
+      {
+        "id": "REQ-44",
+        "summary": "Create admin Suggestions page displaying all student suggestions in a table with columns: student name, suggestion text, status (Pending/Reviewed/Implemented), submitted date, actions (Mark as Reviewed, Mark as Implemented). Status dropdown calls backend updateSuggestionStatus API.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/admin/Suggestions.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/admin/Suggestions.tsx"
+        ]
+      },
+      {
+        "id": "REQ-45",
+        "summary": "Add suggestion submission form on student dashboard with text area and submit button. Call backend submitSuggestion API on submission.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/SuggestionForm.tsx",
+          "frontend/src/pages/StudentDashboard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/SuggestionForm.tsx",
+          "frontend/src/pages/StudentDashboard.tsx"
+        ]
+      },
+      {
+        "id": "REQ-46",
+        "summary": "Make entire application mobile-responsive with: hamburger menu for navigation on mobile, stacked test cards on dashboard, full-screen test interface with single question visible at a time, touch-friendly option buttons, collapsible admin sidebar on mobile, and responsive tables with horizontal scroll on small screens.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css",
+          "frontend/src/components/Navbar.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/tailwind.config.js",
+          "frontend/src/index.css",
+          "frontend/src/components/Navbar.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-47",
+        "summary": "Apply consistent navy blue (#1e3a8a) color scheme throughout the application for primary buttons, headers, and accents. Use Inter font family for all text. Ensure the Delta logo from the uploaded image is used in the navbar, footer, and PDF exports.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/src/components/Footer.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/src/components/Footer.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-48",
+        "summary": "Add a creative, modern visual theme with elegant gradients, smooth animations, card shadows, and hover effects throughout the application. Use subtle transitions for page navigation and component state changes. Ensure the design feels premium and engaging for students preparing for MHT-CET exams.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/src/components/LoadingSkeleton.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/src/components/LoadingSkeleton.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Create backend API registerUser(email: Text, name: Text, class: Nat) that creates a new User record with role 'student', subscriptionVerified false, blocked false, and sets registeredAt to current time. Return the user's Principal ID.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Create backend API getUser(principal: Principal) that returns the User record for the given principal, or null if not found.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Create backend API updateUser(name: Text, class: Nat) that updates the current authenticated user's name and class. Only the user themselves can update their profile.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Create backend API blockUser(principal: Principal) that sets the blocked field to true for the given user. Only admins can call this API.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Create backend API verifySubscription(principal: Principal, verified: Bool) that updates the subscriptionVerified field for the given user. Admins can revoke verification. Students can self-verify by passing verified=true.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/delta-logo.dim_200x80.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/AdminSidebar.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/LoadingSkeleton.tsx",
+    "frontend/src/components/Navbar.tsx",
+    "frontend/src/components/OptionGrid.tsx",
+    "frontend/src/components/QuestionDisplay.tsx",
+    "frontend/src/components/QuestionReview.tsx",
+    "frontend/src/components/QuestionSelector.tsx",
+    "frontend/src/components/QuestionViewModal.tsx",
+    "frontend/src/components/ScoreBreakdown.tsx",
+    "frontend/src/components/SocialShareButtons.tsx",
+    "frontend/src/components/SubscriptionGateModal.tsx",
+    "frontend/src/components/SuggestionForm.tsx",
+    "frontend/src/components/TestProgressBar.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useTestTimer.ts",
+    "frontend/src/index.css",
+    "frontend/src/layouts/AdminLayout.tsx",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/pages/LeaderboardPage.tsx",
+    "frontend/src/pages/RegisterPage.tsx",
+    "frontend/src/pages/ResultPage.tsx",
+    "frontend/src/pages/StudentDashboard.tsx",
+    "frontend/src/pages/TestInterface.tsx",
+    "frontend/src/pages/admin/AdminDashboard.tsx",
+    "frontend/src/pages/admin/Analytics.tsx",
+    "frontend/src/pages/admin/CreateQuestion.tsx",
+    "frontend/src/pages/admin/CreateTest.tsx",
+    "frontend/src/pages/admin/QuestionGallery.tsx",
+    "frontend/src/pages/admin/Suggestions.tsx",
+    "frontend/src/pages/admin/TestManagement.tsx",
+    "frontend/src/pages/admin/UserManagement.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/imageConverter.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

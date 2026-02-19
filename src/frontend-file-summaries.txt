@@ -1,0 +1,12 @@
+{
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend API calls including user management, questions, tests, results, leaderboard, and suggestions with proper Principal type conversions.",
+  "frontend/src/components/QuestionDisplay.tsx": "Component that displays question text and/or image with proper Uint8Array to Blob conversion for image rendering.",
+  "frontend/src/components/OptionGrid.tsx": "Component that renders four answer options in a 2x2 grid with support for text and/or images, handling Uint8Array conversion.",
+  "frontend/src/components/QuestionReview.tsx": "Accordion component showing detailed question-by-question review with user answers, correct answers, and explanations.",
+  "frontend/src/hooks/useTestTimer.ts": "Custom hook managing two-section test timer with countdown, auto-transition between sections, and auto-submit on timeout.",
+  "frontend/src/utils/imageConverter.ts": "Utility function to convert File objects to Uint8Array for backend storage using FileReader API.",
+  "frontend/src/components/SubscriptionGateModal.tsx": "Modal dialog prompting users to subscribe to YouTube channel with verification button.",
+  "frontend/src/components/QuestionSelector.tsx": "Component for selecting questions when creating tests with support for full-syllabus (50+50+50) and chapter-wise selection.",
+  "frontend/src/components/QuestionViewModal.tsx": "Modal dialog displaying full question details including all options, correct answer highlighting, and explanation.",
+  "frontend/src/index.css": "Global styles with OKLCH color system, Inter font family, mobile-friendly button sizes, and custom animations for fade-in effects."
+}

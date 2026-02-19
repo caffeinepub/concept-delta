@@ -1,0 +1,573 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "MHT-CET Mock Test Platform Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-28",
+      "summary": "Create landing page with hero section, Delta logo, navy blue branding, features overview, YouTube link, and footer",
+      "acceptanceCriteria": [
+        "Hero section uses uploaded Delta logo image",
+        "Navy blue (#1e3a8a) background matches branding",
+        "Tagline '@coep_conceptdelta2031' is prominently displayed",
+        "YouTube link opens in new tab",
+        "Landing page is mobile-responsive"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "create",
+          "description": "Create landing page component with hero section featuring the Delta logo (frontend/public/assets/generated/delta-logo.dim_200x80.png), tagline '@coep_conceptdelta2031', navy blue (#1e3a8a) background, features overview section highlighting full-syllabus and chapter-wise tests, YouTube channel link to open in new tab, and footer with branding. Use Inter font family and ensure mobile responsiveness with stacked layouts on small screens."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for LandingPage component at root path '/' and ensure navigation structure supports authenticated and unauthenticated states."
+        }
+      ]
+    },
+    {
+      "id": "REQ-29",
+      "summary": "Integrate Internet Identity authentication with redirect to student dashboard",
+      "acceptanceCriteria": [
+        "Internet Identity login button on landing page",
+        "Supports passkeys, Google, Apple, Microsoft sign-in",
+        "Authenticated users are redirected to dashboard",
+        "Principal ID is stored in frontend state"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "modify",
+          "description": "Add Internet Identity login button that triggers authentication flow using the existing useInternetIdentity hook. Upon successful authentication, check if user exists via backend getUser method. If user exists, redirect to /dashboard. If not, redirect to /register."
+        },
+        {
+          "path": "frontend/src/pages/RegisterPage.tsx",
+          "operation": "create",
+          "description": "Create registration page with form fields for email, name, and class (dropdown with options 11 and 12). On submit, call backend registerUser method with authenticated principal, then redirect to /dashboard. Display validation errors and loading states."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for RegisterPage at /register and implement authentication guard that redirects unauthenticated users to landing page for protected routes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-30",
+      "summary": "Create student dashboard with test cards filtered by class, showing test metadata and Start Test button",
+      "acceptanceCriteria": [
+        "Dashboard fetches available tests from backend",
+        "Tests are filtered by student's class",
+        "Each test card shows key metadata",
+        "Start Test button navigates to test interface",
+        "Dashboard is mobile-responsive with card grid"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/StudentDashboard.tsx",
+          "operation": "create",
+          "description": "Create student dashboard that fetches user data via backend getUser, then fetches available tests via backend getAvailableTests filtered by user's class. Display tests as cards in a grid layout showing test name, subject, class, duration, and number of questions. Include 'Start Test' button that navigates to /test/:testId. Fetch and display suggestion form at bottom. Use navy blue accent colors and ensure mobile-responsive grid (stacks vertically on small screens)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for StudentDashboard at /dashboard with authentication guard that ensures only authenticated users with student role can access."
+        }
+      ]
+    },
+    {
+      "id": "REQ-31",
+      "summary": "Build test interface with two-section timer, question display (60% height), 2x2 option grid (15% each), navigation, progress bar, and auto-submit",
+      "acceptanceCriteria": [
+        "Section 1 timer counts down from 90 minutes for fullSyllabus tests",
+        "Auto-transition to Section 2 when Section 1 timer expires",
+        "Section 2 timer counts down from 90 minutes independently",
+        "Single timer for chapterWise tests",
+        "Question content uses 60% of viewport height",
+        "Options displayed in 2x2 grid at 15% height each",
+        "Supports text-only, image-only, or text+image questions and options",
+        "Previous/Next buttons navigate between questions",
+        "Mark for Review checkbox flags current question",
+        "Progress bar shows answered (green), marked (yellow), unanswered (gray)",
+        "Submit button prompts confirmation",
+        "Auto-submit when timer reaches 0:00"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/TestInterface.tsx",
+          "operation": "create",
+          "description": "Create test interface page that fetches test data via backend getTestById using testId from route params. Implement two-section timer system: for fullSyllabus tests, display Section 1 (Physics + Chemistry questions) with 90-minute countdown, then auto-transition to Section 2 (Maths questions) with fresh 90-minute countdown when Section 1 expires. For chapterWise tests, display single timer with admin-configured duration. Display current question using 60% viewport height for question content (render questionText and/or questionImage as Blob converted to image src). Display four options in 2x2 grid layout at 15% height each (render optionText and/or optionImage). Include Previous/Next navigation buttons, Mark for Review checkbox that updates markedForReview array, and progress bar showing answered (green), marked (yellow), unanswered (gray) states. Include Submit button that prompts confirmation modal, then calls backend submitTest with answers array, section times, and markedForReview array. Auto-submit when timer reaches 0:00. Store answers and review flags in component state during test."
+        },
+        {
+          "path": "frontend/src/hooks/useTestTimer.ts",
+          "operation": "create",
+          "description": "Create custom hook useTestTimer that manages countdown timer logic for test interface. Accept section1Duration and optional section2Duration as parameters. Return current section (1 or 2), remaining time for current section, total elapsed time, and callbacks for pause/resume. Implement auto-transition from section 1 to section 2 when section 1 timer expires. Trigger auto-submit callback when all timers expire."
+        },
+        {
+          "path": "frontend/src/components/QuestionDisplay.tsx",
+          "operation": "create",
+          "description": "Create QuestionDisplay component that renders question text and/or image at 60% viewport height. Accept questionText (optional string) and questionImage (optional Uint8Array) as props. Convert Uint8Array to base64 data URL for image display. Handle text-only, image-only, and text+image layouts with proper spacing and readability."
+        },
+        {
+          "path": "frontend/src/components/OptionGrid.tsx",
+          "operation": "create",
+          "description": "Create OptionGrid component that renders four options in 2x2 grid layout at 15% height each. Accept option data (optionText and optionImage pairs) and selectedAnswer as props. Convert Uint8Array to base64 data URL for image display. Handle text-only, image-only, and text+image layouts. Highlight selected option with navy blue border. Ensure touch-friendly button size (minimum 44x44px) for mobile."
+        },
+        {
+          "path": "frontend/src/components/TestProgressBar.tsx",
+          "operation": "create",
+          "description": "Create TestProgressBar component that displays question navigation with status indicators. Accept total questions, current question index, answers array, and markedForReview array as props. Display each question number as clickable button with color coding: answered (green), marked for review (yellow), unanswered (gray). Allow navigation to any question by clicking question number."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for TestInterface at /test/:testId with authentication guard ensuring only authenticated students with subscriptionVerified=true or first test can access."
+        }
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "summary": "Create result page with score breakdown, question-wise review with answers and explanations, time breakdown, View Leaderboard and Export PDF buttons",
+      "acceptanceCriteria": [
+        "Score breakdown shows subject-wise marks",
+        "Total score and percentage are calculated",
+        "Question review lists all questions with user answer vs correct answer",
+        "Explanations are displayed for each question",
+        "Time taken is shown in HH:MM:SS format",
+        "Section-wise time is displayed separately",
+        "View Leaderboard button navigates to leaderboard page",
+        "Export PDF button generates downloadable PDF"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ResultPage.tsx",
+          "operation": "create",
+          "description": "Create result page that fetches result data via backend getResult using testId and userId from route params or auth context. Display score breakdown showing subject-wise marks (Physics score/50, Chemistry score/50, Maths score/100, Total score/200 for fullSyllabus tests; custom for chapterWise). Calculate and display percentage. Show total time taken and section-wise time breakdown in HH:MM:SS format. Display question-wise review section listing all questions with user's selected answer, correct answer, and explanation for each. Include 'View Leaderboard' button navigating to /leaderboard/:testId and 'Export PDF' button triggering PDF generation. Use navy blue branding and ensure mobile-responsive layout."
+        },
+        {
+          "path": "frontend/src/components/ScoreBreakdown.tsx",
+          "operation": "create",
+          "description": "Create ScoreBreakdown component that displays score summary card with subject-wise marks, total score, and percentage. Accept result data and test type as props. For fullSyllabus tests, show Physics (X/50), Chemistry (Y/50), Maths (Z/100), Total (T/200), and Percentage. For chapterWise tests, show score based on custom marks per question. Use visual progress bars or circular charts for better data visualization."
+        },
+        {
+          "path": "frontend/src/components/QuestionReview.tsx",
+          "operation": "create",
+          "description": "Create QuestionReview component that displays expandable list of all questions with user answer, correct answer, and explanation. Accept questions array, user answers array, and result data as props. For each question, show question text/image, four options with text/images, highlight user's selected answer in red if incorrect or green if correct, highlight correct answer, and display explanation text below. Use accordion or expandable cards for better mobile experience."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for ResultPage at /result/:testId with authentication guard ensuring users can only view their own results."
+        },
+        {
+          "path": "frontend/src/pages/TestInterface.tsx",
+          "operation": "modify",
+          "description": "After successful test submission via backend submitTest, redirect to /result/:testId to display results."
+        }
+      ]
+    },
+    {
+      "id": "REQ-33",
+      "summary": "Build leaderboard page displaying top 10 users sorted by score then time, with current user highlighted",
+      "acceptanceCriteria": [
+        "Leaderboard fetches top 10 results from backend",
+        "Entries are sorted by score descending, then time ascending",
+        "Displays rank, user name, score, and time",
+        "Current user's entry is highlighted if in top 10",
+        "Leaderboard is mobile-responsive"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LeaderboardPage.tsx",
+          "operation": "create",
+          "description": "Create leaderboard page that fetches top 10 results via backend getLeaderboard using testId from route params. Display leaderboard entries in a table or card list showing rank, user name, score, and time in HH:MM:SS format. Highlight current authenticated user's entry with navy blue background if they are in top 10. Include test name and metadata at top. Ensure mobile-responsive layout with horizontal scroll for table on small screens."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for LeaderboardPage at /leaderboard/:testId with authentication guard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-34",
+      "summary": "Implement PDF export functionality with Delta logo, score breakdown, question review, and YouTube link",
+      "acceptanceCriteria": [
+        "PDF includes Delta logo at top",
+        "User name and test name are displayed",
+        "Score breakdown with subject-wise marks",
+        "Question-wise review with answers and explanations",
+        "YouTube link '@coep_conceptdelta2031' is clickable",
+        "Navy blue branding is applied",
+        "PDF downloads with filename format: 'ConceptDelta_TestName_UserName.pdf'"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/pdfExport.ts",
+          "operation": "create",
+          "description": "Create PDF export utility using jsPDF and html2canvas libraries. Export function generateResultPDF that accepts result data, user data, test data, and questions array. Generate PDF with Delta logo from frontend/public/assets/generated/delta-logo.dim_200x80.png at top, user name and test name, score breakdown with subject-wise marks, question-wise review showing questions, user answers, correct answers, and explanations, and clickable YouTube link '@coep_conceptdelta2031'. Apply navy blue (#1e3a8a) branding throughout. Save with filename format 'ConceptDelta_TestName_UserName.pdf'."
+        },
+        {
+          "path": "frontend/src/pages/ResultPage.tsx",
+          "operation": "modify",
+          "description": "Import and use generateResultPDF utility on Export PDF button click. Pass result data, user data, test data, and questions to generate and download PDF."
+        }
+      ]
+    },
+    {
+      "id": "REQ-35",
+      "summary": "Add WhatsApp and Telegram social sharing buttons on result page with pre-filled message",
+      "acceptanceCriteria": [
+        "WhatsApp share button opens WhatsApp with pre-filled message",
+        "Telegram share button opens Telegram with pre-filled message",
+        "Message includes score, test name, and YouTube link",
+        "Buttons work on desktop and mobile"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SocialShareButtons.tsx",
+          "operation": "create",
+          "description": "Create SocialShareButtons component with WhatsApp and Telegram share buttons. Accept score, testName, and maxScore as props. Generate pre-filled message: 'I scored [score]/[maxScore] on [testName] at Concept Delta! Check it out: https://www.youtube.com/@coep_conceptdelta2031'. WhatsApp button opens whatsapp://send?text=[encodedMessage] on mobile or web.whatsapp.com/send?text=[encodedMessage] on desktop. Telegram button opens tg://msg?text=[encodedMessage] or t.me/share/url?url=[encodedURL] with message. Use navy blue icon styling and ensure touch-friendly button sizes."
+        },
+        {
+          "path": "frontend/src/pages/ResultPage.tsx",
+          "operation": "modify",
+          "description": "Import and render SocialShareButtons component below score breakdown section, passing score, testName, and maxScore props."
+        }
+      ]
+    },
+    {
+      "id": "REQ-36",
+      "summary": "Create YouTube subscription gate popup after first test with self-verification",
+      "acceptanceCriteria": [
+        "Popup appears automatically after first test submission",
+        "Popup does not appear if user already has subscriptionVerified=true",
+        "Subscribe Now link opens YouTube channel in new tab",
+        "I've Subscribed button calls backend verifySubscription API",
+        "Popup closes after verification",
+        "User can access all features after self-verification"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SubscriptionGateModal.tsx",
+          "operation": "create",
+          "description": "Create SubscriptionGateModal component that displays modal popup with message: 'Subscribe to our YouTube channel @coep_conceptdelta2031 to unlock full access!'. Include 'Subscribe Now' link opening https://www.youtube.com/@coep_conceptdelta2031 in new tab, and 'I've Subscribed' button that calls backend verifySubscription method with authenticated principal and verified=true. Close modal after successful verification. Use navy blue branding and ensure modal is centered and mobile-responsive."
+        },
+        {
+          "path": "frontend/src/pages/ResultPage.tsx",
+          "operation": "modify",
+          "description": "After displaying result, check if user's subscriptionVerified is false. If false, display SubscriptionGateModal. Modal should not block viewing the result but should be prominent."
+        },
+        {
+          "path": "frontend/src/pages/StudentDashboard.tsx",
+          "operation": "modify",
+          "description": "Check user's subscriptionVerified status. If false and user has completed at least one test, display note encouraging YouTube subscription with link to channel."
+        }
+      ]
+    },
+    {
+      "id": "REQ-37",
+      "summary": "Build admin panel with sidebar navigation for all admin pages with role-based access",
+      "acceptanceCriteria": [
+        "Sidebar is visible on all admin pages",
+        "Navigation links route to correct admin pages",
+        "Non-admin users cannot access admin panel",
+        "Sidebar collapses to hamburger menu on mobile"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AdminSidebar.tsx",
+          "operation": "create",
+          "description": "Create AdminSidebar component with navigation links to: Dashboard (/admin), Question Gallery (/admin/questions), Create Question (/admin/questions/create), Create Test (/admin/tests/create), Test Management (/admin/tests), User Management (/admin/users), Analytics (/admin/analytics), and Suggestions (/admin/suggestions). Use navy blue accent for active link. Implement hamburger menu toggle for mobile screens (<768px). Add Delta logo from frontend/public/assets/generated/delta-logo.dim_200x80.png at top of sidebar."
+        },
+        {
+          "path": "frontend/src/layouts/AdminLayout.tsx",
+          "operation": "create",
+          "description": "Create AdminLayout component that wraps all admin pages. Include AdminSidebar and main content area with proper spacing. Implement role-based guard that checks if authenticated user has role='admin' via backend getUser. If not admin, redirect to student dashboard with error message."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add admin routes wrapped in AdminLayout: /admin (AdminDashboard), /admin/questions (QuestionGallery), /admin/questions/create (CreateQuestion), /admin/tests/create (CreateTest), /admin/tests (TestManagement), /admin/users (UserManagement), /admin/analytics (Analytics), /admin/suggestions (Suggestions). All admin routes require authentication and admin role."
+        }
+      ]
+    },
+    {
+      "id": "REQ-38",
+      "summary": "Create admin question creation form with text/image fields for question and options, validation, and base64 conversion",
+      "acceptanceCriteria": [
+        "Form validates that at least one of question text or image is provided",
+        "Form validates that at least one of option text or image is provided for each option",
+        "Images are converted to base64 Blob format",
+        "Correct answer dropdown includes options 1-4",
+        "Subject dropdown includes Physics, Chemistry, Maths",
+        "Class dropdown includes 11, 12",
+        "Submit button calls backend createQuestion API",
+        "Success message appears after question creation",
+        "Form resets after successful submission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/CreateQuestion.tsx",
+          "operation": "create",
+          "description": "Create admin question creation form page with fields: questionText (optional textarea), questionImage (optional file upload), option1Text (optional input), option1Image (optional file upload), option2Text (optional input), option2Image (optional file upload), option3Text (optional input), option3Image (optional file upload), option4Text (optional input), option4Image (optional file upload), correctAnswer (dropdown 1-4), explanation (textarea), subject (dropdown: Physics, Chemistry, Maths), class (dropdown: 11, 12). Implement validation ensuring at least one of questionText or questionImage is provided, and at least one of optionText or optionImage is provided for each option. Convert uploaded images to Uint8Array using FileReader. On submit, call backend createQuestion with all fields. Display success toast message and reset form after successful creation. Use navy blue styling and ensure mobile-responsive layout."
+        },
+        {
+          "path": "frontend/src/utils/imageConverter.ts",
+          "operation": "create",
+          "description": "Create utility function convertImageToUint8Array that accepts File object and returns Promise<Uint8Array>. Use FileReader to read file as ArrayBuffer, then convert to Uint8Array for backend storage."
+        }
+      ]
+    },
+    {
+      "id": "REQ-39",
+      "summary": "Build admin Question Gallery with table, filters, search, pagination, and CRUD actions",
+      "acceptanceCriteria": [
+        "Table fetches questions from backend getAllQuestions API",
+        "Question preview shows first 100 characters of text or image thumbnail",
+        "Subject and class filters update table in real-time",
+        "Search filters questions by question text",
+        "Pagination shows 20 questions per page",
+        "View action opens modal with full question details",
+        "Edit action opens form pre-filled with question data",
+        "Delete action prompts confirmation then calls backend deleteQuestion API"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/QuestionGallery.tsx",
+          "operation": "create",
+          "description": "Create admin question gallery page with table displaying all questions fetched via backend getAllQuestions. Table columns: ID, question preview (first 100 chars of questionText or image thumbnail if only image), subject, class, actions (View, Edit, Delete buttons). Implement filters for subject (dropdown: All, Physics, Chemistry, Maths) and class (dropdown: All, 11, 12) that re-fetch questions with filters. Add search input that filters displayed questions by questionText. Implement pagination showing 20 questions per page with page navigation controls. View button opens modal displaying full question with all text and images. Edit button navigates to /admin/questions/edit/:id. Delete button shows confirmation dialog, then calls backend deleteQuestion on confirm. Use responsive table with horizontal scroll on mobile."
+        },
+        {
+          "path": "frontend/src/components/QuestionViewModal.tsx",
+          "operation": "create",
+          "description": "Create QuestionViewModal component that displays full question details in modal. Accept question data as prop. Show questionText and/or questionImage, all four options with text and/or images, correct answer highlighted, explanation, subject, and class. Convert Uint8Array images to base64 data URLs for display. Use navy blue styling and ensure modal is scrollable and mobile-friendly."
+        },
+        {
+          "path": "frontend/src/pages/admin/EditQuestion.tsx",
+          "operation": "create",
+          "description": "Create admin edit question page similar to CreateQuestion but pre-filled with existing question data fetched via backend getQuestion using questionId from route params. Allow admin to update all fields. Note: backend does not have updateQuestion method, so display message that editing is not yet supported, or implement as create new + delete old pattern if needed."
+        }
+      ]
+    },
+    {
+      "id": "REQ-40",
+      "summary": "Create admin test creation form with fullSyllabus validation (50 per subject) and chapterWise custom configuration",
+      "acceptanceCriteria": [
+        "Test type dropdown includes 'Full Syllabus Mock Test' and 'Chapter-Wise Test'",
+        "For fullSyllabus, question selection shows Physics, Chemistry, Maths sections",
+        "For fullSyllabus, form validates 50 questions per subject",
+        "For fullSyllabus, duration fields are disabled (fixed 90+90 minutes)",
+        "For chapterWise, subject dropdown and duration/marks fields are enabled",
+        "Question multi-select fetches from backend getAllQuestions API",
+        "Published checkbox determines if test is immediately visible to students",
+        "Submit button calls backend createTest API",
+        "Success message appears after test creation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/CreateTest.tsx",
+          "operation": "create",
+          "description": "Create admin test creation form with fields: name (input), testType (dropdown: 'fullSyllabus', 'chapterWise'), subject (dropdown: Physics, Chemistry, Maths - enabled only for chapterWise), class (dropdown: 11, 12), questionIDs (multi-select checkboxes grouped by subject, fetched via backend getAllQuestions), marksPerQuestion (number input - enabled only for chapterWise), section1Duration (number input in minutes - disabled for fullSyllabus with fixed 90), section2Duration (number input - only for fullSyllabus, disabled with fixed 90), published (checkbox). For fullSyllabus, display three sections (Physics, Chemistry, Maths) for question selection and validate exactly 50 questions selected per subject. For fullSyllabus, auto-set section1Duration=90, section2Duration=90. For chapterWise, enable subject, marksPerQuestion, and section1Duration fields, set section2Duration=null. On submit, call backend createTest with appropriate parameters. Display success toast and reset form."
+        },
+        {
+          "path": "frontend/src/components/QuestionSelector.tsx",
+          "operation": "create",
+          "description": "Create QuestionSelector component for multi-select question picking. Accept questions array, selected question IDs, and onChange callback as props. For fullSyllabus tests, group questions by subject into three sections with counters showing X/50 selected for each. For chapterWise tests, display questions filtered by selected subject. Use checkboxes with question preview (first 50 chars of text or image thumbnail). Implement search/filter within selector for easier navigation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-41",
+      "summary": "Build admin Test Management page with table, filters, publish/unpublish toggle, schedule feature, and delete action",
+      "acceptanceCriteria": [
+        "Table displays all tests with metadata",
+        "Filters update table in real-time",
+        "Publish/Unpublish toggle updates published status",
+        "Schedule button opens date/time picker to set scheduledFor",
+        "Delete action prompts confirmation",
+        "Actions call appropriate backend APIs"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/TestManagement.tsx",
+          "operation": "create",
+          "description": "Create admin test management page with table displaying all tests. Fetch all tests by calling backend getAvailableTests for both class 11 and 12, or implement new backend method to get all tests for admin. Table columns: ID, test name, type (fullSyllabus/chapterWise), subject, class, published status (badge), scheduled date/time, actions (Publish/Unpublish toggle, Schedule button, Delete button). Implement filters for testType, subject, and class that filter displayed tests in real-time. Publish/Unpublish toggle calls backend publishTest or unpublish method (note: backend may not have unpublish, implement as needed). Schedule button opens date/time picker modal to set scheduledFor timestamp. Delete button shows confirmation dialog then calls backend deleteTest. Use responsive table with horizontal scroll on mobile."
+        },
+        {
+          "path": "frontend/src/components/ScheduleTestModal.tsx",
+          "operation": "create",
+          "description": "Create ScheduleTestModal component with date/time picker for setting test scheduledFor timestamp. Accept testId and current scheduledFor value as props. Note: backend createTest accepts scheduledFor but there may not be an update method - implement scheduling during test creation or add note that scheduling requires backend update method."
+        }
+      ]
+    },
+    {
+      "id": "REQ-42",
+      "summary": "Create admin User Management page with table, filters, block/unblock toggle, and verify/revoke subscription toggle",
+      "acceptanceCriteria": [
+        "Table displays all users with profile data",
+        "Filters update table in real-time",
+        "Block/Unblock toggle updates blocked status",
+        "Verify/Revoke toggle updates subscriptionVerified status",
+        "Actions call appropriate backend APIs",
+        "Admins can revoke subscription verification"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/UserManagement.tsx",
+          "operation": "create",
+          "description": "Create admin user management page with table displaying all users. Note: backend does not have getAllUsers method - implement by storing user list during registration or add note that backend needs getAllUsers method. Table columns: name, email, class, role, subscriptionVerified (badge), blocked (badge), registeredAt, actions (Block/Unblock toggle, Verify/Revoke toggle). Implement filters for role (student/admin) and subscription status (verified/unverified) that filter table in real-time. Block/Unblock toggle calls backend blockUser with appropriate boolean (note: backend blockUser only accepts principal, may need to track state differently). Verify/Revoke toggle calls backend verifySubscription with principal and verified boolean. Use responsive table with horizontal scroll on mobile."
+        }
+      ]
+    },
+    {
+      "id": "REQ-43",
+      "summary": "Build admin Analytics dashboard with counts, completion rate, daily active users chart, and top tests chart",
+      "acceptanceCriteria": [
+        "Dashboard fetches analytics from backend",
+        "Counts are displayed in large, prominent cards",
+        "Completion rate is shown as percentage",
+        "Daily active users chart shows last 7 days with line graph",
+        "Top 5 tests chart uses bar graph",
+        "Charts are responsive and mobile-friendly"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/Analytics.tsx",
+          "operation": "create",
+          "description": "Create admin analytics dashboard page that fetches analytics via backend getAnalytics. Note: backend does not have getAnalytics method - implement analytics calculation on frontend using available data or add note that backend needs getAnalytics method. Display analytics in cards: total users count, total tests created count, total test attempts count, completion rate percentage. Display daily active users for last 7 days as line chart using chart library (recharts or chart.js). Display top 5 most attempted tests as bar chart. Use navy blue branding and ensure charts are responsive and mobile-friendly with proper legend and labels."
+        }
+      ]
+    },
+    {
+      "id": "REQ-44",
+      "summary": "Create admin Suggestions page with table showing all suggestions and status update dropdown",
+      "acceptanceCriteria": [
+        "Table fetches suggestions from backend getSuggestions API",
+        "Displays student name with each suggestion",
+        "Status dropdown includes Pending, Reviewed, Implemented",
+        "Status change calls backend updateSuggestionStatus API",
+        "Suggestions are sorted by submitted date (newest first)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/Suggestions.tsx",
+          "operation": "create",
+          "description": "Create admin suggestions page with table displaying all suggestions fetched via backend getSuggestions. For each suggestion, fetch user name via backend getUser using suggestion.userId. Table columns: student name, suggestion text, status (dropdown: Pending, Reviewed, Implemented), submitted date. Status dropdown calls backend updateSuggestionStatus when changed. Sort suggestions by submittedAt timestamp (newest first). Use responsive table with horizontal scroll on mobile. Display full suggestion text with expand/collapse for long suggestions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-45",
+      "summary": "Add suggestion submission form on student dashboard with text area and submit button",
+      "acceptanceCriteria": [
+        "Suggestion form is visible on student dashboard",
+        "Text area allows multi-line input",
+        "Submit button calls backend submitSuggestion API",
+        "Success message appears after submission",
+        "Form resets after submission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SuggestionForm.tsx",
+          "operation": "create",
+          "description": "Create SuggestionForm component with textarea for suggestion text and submit button. On submit, call backend submitSuggestion with text. Display success toast message after submission and reset form. Use navy blue button styling and ensure form is mobile-responsive."
+        },
+        {
+          "path": "frontend/src/pages/StudentDashboard.tsx",
+          "operation": "modify",
+          "description": "Import and render SuggestionForm component at bottom of dashboard below test cards section with heading 'Share Your Suggestions'."
+        }
+      ]
+    },
+    {
+      "id": "REQ-46",
+      "summary": "Make entire application mobile-responsive with hamburger menu, stacked layouts, full-screen test interface, touch-friendly buttons, and scrollable tables",
+      "acceptanceCriteria": [
+        "Navigation collapses to hamburger menu on screens <768px",
+        "Test cards stack vertically on mobile",
+        "Test interface displays one question at a time on mobile",
+        "Option buttons have minimum 44x44px touch target",
+        "Admin sidebar collapses to hamburger on mobile",
+        "Tables scroll horizontally on small screens",
+        "All text remains readable on mobile"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Update Tailwind configuration to include mobile-first responsive breakpoints (sm: 640px, md: 768px, lg: 1024px). Ensure navy blue (#1e3a8a) is configured as primary color in theme.extend.colors. Add custom spacing and sizing utilities for 44px minimum touch targets."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add global CSS styles for mobile responsiveness: ensure Inter font family is loaded and applied to body, add base styles for buttons with minimum 44x44px touch targets on mobile, add utility classes for navy blue branding, add smooth transition classes for hover effects and page navigation. Ensure all tables have horizontal scroll on mobile with proper table-auto and overflow-x-auto classes applied."
+        },
+        {
+          "path": "frontend/src/components/Navbar.tsx",
+          "operation": "create",
+          "description": "Create Navbar component that displays Delta logo from frontend/public/assets/generated/delta-logo.dim_200x80.png, navigation links, and user profile/logout controls. On mobile (<768px), collapse navigation links into hamburger menu with slide-out drawer. Use navy blue background and white text. Include authentication status and conditional rendering based on user role (student vs admin)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render Navbar component at top of all pages except landing page. Ensure Navbar is included in main app layout wrapper."
+        }
+      ]
+    },
+    {
+      "id": "REQ-47",
+      "summary": "Apply consistent navy blue branding, Inter font, and Delta logo throughout application",
+      "acceptanceCriteria": [
+        "Primary color is navy blue (#1e3a8a)",
+        "Inter font is loaded and applied globally",
+        "Delta logo appears in navbar and footer",
+        "Logo is included in PDF exports",
+        "Hover effects use lighter shade of navy blue",
+        "Buttons have consistent styling across all pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Import Inter font from Google Fonts using @import or font-face declaration. Apply Inter font family to body and all text elements. Define navy blue (#1e3a8a) CSS variables for primary color, lighter shade (#2563eb) for hover states, and darker shade (#1e3a8a) for active states. Add global button styles using navy blue with white text, hover effects with lighter blue, and consistent padding/border-radius across all buttons."
+        },
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "create",
+          "description": "Create Footer component displaying Delta logo from frontend/public/assets/generated/delta-logo.dim_200x80.png, tagline '@coep_conceptdelta2031', and YouTube channel link. Use navy blue background and white text. Ensure footer is responsive and sticks to bottom of page."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render Footer component at bottom of all pages. Ensure Footer is included in main app layout wrapper with flex layout pushing footer to bottom."
+        }
+      ]
+    },
+    {
+      "id": "REQ-48",
+      "summary": "Add creative modern visual theme with gradients, animations, shadows, and smooth transitions",
+      "acceptanceCriteria": [
+        "UI uses gradient backgrounds for hero sections",
+        "Cards have subtle shadows and hover lift effects",
+        "Buttons have smooth scale/color transitions on hover",
+        "Page transitions are smooth (fade in/out)",
+        "Loading states use animated skeletons",
+        "Design feels modern and professional"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add gradient background utilities using navy blue gradients (e.g., from #1e3a8a to #2563eb) for hero sections. Define card shadow utilities with subtle drop-shadow and hover effects that lift cards with transform: translateY(-4px) and increased shadow. Define button hover transitions with smooth scale (scale: 1.05) and color shifts. Add page transition animations using opacity and translate transforms with 300ms duration. Define skeleton loading animations with shimmer effect using gradient background animation. Ensure all animations use ease-in-out timing function for smooth professional feel."
+        },
+        {
+          "path": "frontend/src/components/LoadingSkeleton.tsx",
+          "operation": "create",
+          "description": "Create LoadingSkeleton component for displaying loading states with animated skeleton placeholders. Accept variant prop for different skeleton types (card, table row, text line). Use shimmer animation with gradient background shifting from gray-200 to gray-300. Provide reusable skeleton components for consistent loading UX across application."
+        }
+      ]
+    }
+  ]
+}
